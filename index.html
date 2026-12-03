@@ -2410,7 +2410,84 @@ const message=
   "重複のためスキップ："+duplicateQuestionCount+"問\n\n"+
   "※まだ保存はされていません。";
 
-alert(message);
+// 追加内容を確認
+if(!confirm(message+"\n\nこの内容を質問ルームに追加しますか？")){
+  loadedQuestionPack=null;
+  event.target.value="";
+  return;
+}
+
+// Firebaseに追加保存
+try{
+  if(!questionRef){
+    throw new Error("質問ルームに接続されていません。");
+  }
+
+  const result=await runTransaction(questionRef,current=>{
+    const data=current||{
+      categories:preparedCategories,
+      questions:preparedQuestions,
+      answers:{}
+    };
+
+    const categories=[...(data.categories||[])];
+    const questions=[...(data.questions||[])];
+
+    pack.categories.forEach(packCategory=>{
+      // 同じ名前のカテゴリがあれば再利用
+      let category=categories.find(item=>
+        item.name.trim()===packCategory.name.trim()
+      );
+
+      // なければ新しいカテゴリを作成
+      if(!category){
+        category={
+          id:"category_"+uid(),
+          name:packCategory.name.trim()
+        };
+        categories.push(category);
+      }
+
+      // 質問を追加（同じカテゴリ内の重複は除外）
+      packCategory.questions.forEach(question=>{
+        const text=question.trim();
+
+        const duplicate=questions.some(item=>
+          item.categoryId===category.id &&
+          item.text.trim()===text
+        );
+
+        if(!duplicate){
+          questions.push({
+            id:"question_"+uid(),
+            categoryId:category.id,
+            text
+          });
+        }
+      });
+    });
+
+    return{
+      ...data,
+      categories,
+      questions,
+      answers:data.answers||{}
+    };
+  });
+
+  if(!result.committed){
+    throw new Error("保存が完了しませんでした。");
+  }
+
+  questionData=result.snapshot.val();
+  loadedQuestionPack=null;
+  renderQuestionRoom();
+
+  alert("質問拡張パックを追加しました！");
+}catch(error){
+  console.error("質問パック保存エラー",error);
+  alert("保存できませんでした。\n"+error.message);
+}
 
   }catch(error){
     console.error("質問パック読み込みエラー",error);
