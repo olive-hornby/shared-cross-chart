@@ -2328,6 +2328,48 @@ $("showQuestionPage").addEventListener("click",()=>{
 $("importQuestionPack").addEventListener("click",()=>{
   $("questionPackFile").click();
 });
+  // 読み込んだ質問パックを一時保存する
+let loadedQuestionPack = null;
+
+// JSONファイルが選択されたときの処理
+$("questionPackFile").addEventListener("change",async(event)=>{
+  const file=event.target.files[0];
+  if(!file)return;
+
+  try{
+    const text=await file.text();
+    const pack=JSON.parse(text);
+
+    // JSONの形式を確認する
+    if(
+      !pack ||
+      typeof pack.packName!=="string" ||
+      !Array.isArray(pack.categories) ||
+      !pack.categories.every(category=>
+        typeof category.name==="string" &&
+        Array.isArray(category.questions) &&
+        category.questions.every(question=>
+          typeof question==="string"
+        )
+      )
+    ){
+      throw new Error("質問パックの形式が正しくありません。");
+    }
+
+    loadedQuestionPack=pack;
+
+    alert(
+      "「"+pack.packName+"」を読み込みました！\n"+
+      "カテゴリ数："+pack.categories.length
+    );
+
+  }catch(error){
+    console.error("質問パック読み込みエラー",error);
+    alert("ファイルを読み込めませんでした。\n"+error.message);
+  }
+
+  event.target.value="";
+});
   
 // カテゴリを追加
 
