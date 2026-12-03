@@ -2358,10 +2358,59 @@ $("questionPackFile").addEventListener("change",async(event)=>{
 
     loadedQuestionPack=pack;
 
-    alert(
-      "「"+pack.packName+"」を読み込みました！\n"+
-      "カテゴリ数："+pack.categories.length
-    );
+// 現在の質問データを確認
+const currentCategories=questionData?.categories||[];
+const currentQuestions=questionData?.questions||[];
+
+// 追加されるカテゴリと質問を数える
+const newCategoryNames=[];
+let addQuestionCount=0;
+let duplicateQuestionCount=0;
+
+pack.categories.forEach(packCategory=>{
+  const existingCategory=currentCategories.find(category=>
+    category.name.trim()===packCategory.name.trim()
+  );
+
+  if(!existingCategory){
+    newCategoryNames.push(packCategory.name);
+  }
+
+  const targetCategory=existingCategory
+    ?existingCategory
+    :{id:"preview",name:packCategory.name};
+
+  packCategory.questions.forEach(question=>{
+    const duplicate=currentQuestions.some(existingQuestion=>{
+      const sameCategory=existingCategory
+        ?existingQuestion.categoryId===existingCategory.id
+        :false;
+
+      return sameCategory &&
+        existingQuestion.text.trim()===question.trim();
+    });
+
+    if(duplicate){
+      duplicateQuestionCount++;
+    }else{
+      addQuestionCount++;
+    }
+  });
+});
+
+// プレビューを表示
+const categoryText=newCategoryNames.length
+  ?newCategoryNames.map(name=>"・"+name).join("\n")
+  :"新しいカテゴリはありません";
+
+const message=
+  "質問拡張パック：「"+pack.packName+"」\n\n"+
+  "【新しく追加されるカテゴリ】\n"+categoryText+"\n\n"+
+  "追加される質問："+addQuestionCount+"問\n"+
+  "重複のためスキップ："+duplicateQuestionCount+"問\n\n"+
+  "※まだ保存はされていません。";
+
+alert(message);
 
   }catch(error){
     console.error("質問パック読み込みエラー",error);
