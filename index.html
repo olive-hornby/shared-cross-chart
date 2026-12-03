@@ -1085,13 +1085,22 @@ textarea{min-height:76px;resize:vertical}
     </p>
 
     <div class="row" style="flex-wrap:wrap; margin:20px 0;">
-      <button id="addCategory" class="primary">
-        ＋ カテゴリを追加
-      </button>
-      <button id="addQuestion">
-        ＋ 質問を追加
-      </button>
-    </div>
+  <button id="addCategory" class="primary">
+    ＋ カテゴリを追加
+  </button>
+  <button id="addQuestion">
+    ＋ 質問を追加
+  </button>
+  <button id="importQuestionPack">
+    質問拡張パックを読み込む
+  </button>
+  <input
+    id="questionPackFile"
+    type="file"
+    accept=".json,application/json"
+    hidden
+  >
+</div>
 
     <div id="questionCategories">
       <p class="small">質問を読み込んでいます。</p>
