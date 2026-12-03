@@ -1296,7 +1296,13 @@ const preparedQuestions = [
 
 function renderQuestionRoom(){
   const data=questionData||{};
-  const categories=Array.isArray(data.categories)?data.categories:[];
+  const categories=Array.isArray(data.categories)
+  ?[...data.categories].sort((a,b)=>{
+    if(a.id==="uncategorized")return 1;
+    if(b.id==="uncategorized")return -1;
+    return 0;
+  })
+  :[];
   const questions=Array.isArray(data.questions)?data.questions:[];
   const answers=data.answers||{};
 
