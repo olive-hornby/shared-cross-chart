@@ -960,7 +960,7 @@ textarea{min-height:76px;resize:vertical}
     display: none;
   }
 
-  /* メニュー本体は通常時に隠す */
+   /* メニュー本体は通常時に隠す */
   #menuContents {
     display: none;
     position: fixed;
@@ -977,8 +977,8 @@ textarea{min-height:76px;resize:vertical}
     margin: 0;
   }
 
-  /* JavaScriptでhiddenが外れたときだけ表示 */
-  #menuContents:not(.hidden) {
+  /* メニュー開閉時だけ表示 */
+  #menuContents.mobile-open {
     display: block;
   }
 
