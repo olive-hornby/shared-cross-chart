@@ -952,6 +952,55 @@ textarea{min-height:76px;resize:vertical}
 }
 
 
+/* スマホ用：メニューを画面下部に固定 */
+@media screen and (max-width: 760px) {
+  #workspaceMenu {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+
+    margin: 0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+
+    background: transparent;
+  }
+
+  /* メニュー開閉ボタン */
+  #workspaceMenu > .row {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+  }
+
+  #menuToggle {
+    width: 100%;
+    max-width: 500px;
+    min-height: 48px;
+  }
+
+  /* メニュー本体はボタンの上に表示 */
+  #menuContents {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: calc(100% + 6px);
+
+    max-height: 65vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+
+    margin: 0;
+  }
+
+  /* 盤面が固定メニューの下に隠れないようにする */
+  body {
+    padding-bottom: calc(75px + env(safe-area-inset-bottom));
+  }
+}
+
 
 </style>
 
