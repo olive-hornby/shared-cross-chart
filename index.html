@@ -1289,22 +1289,6 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function validConfig(){return firebaseConfig.apiKey!=="YOUR_API_KEY" && (firebaseConfig.databaseURL.includes("firebaseio.com") || firebaseConfig.databaseURL.includes(".firebasedatabase.app"))}
 function show(id){$(id).classList.remove("hidden")} function hide(id){$(id).classList.add("hidden")}
 function render(){
-    [
-    "roomLabel",
-    "chartList",
-    "iconBank",
-    "charts",
-    "selectionInfo",
-    "editIconName",
-    "editMarker",
-    "deleteMarker",
-    "deleteIcon",
-    "changeIconColor",
-    "layoutToggle"
-  ].forEach(id => {
-    if (!$(`${id}`)) console.error("HTML要素が見つかりません:", id);
-  });
-  
   $("roomLabel").textContent=demo?"デモルーム":("ルーム："+(new URLSearchParams(location.search).get("room")||""));
   $("chartList").innerHTML=state.charts.map(c=>`<button data-chart="${c.id}" class="${c.id===activeChart?"active":""}">${esc(c.title||"無題チャート")}</button>`).join("");
   $("iconBank").innerHTML=state.icons.map(i=>`<button class="bank-icon" data-icon="${i.id}" title="${esc(i.name)}" style="background:${i.color||colors[0]}">${i.image?`<img src="${i.image}">`:`${esc(i.initial||i.name?.slice(0,1)||"？")}`}</button>`).join("");
