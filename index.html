@@ -1053,6 +1053,77 @@ textarea{min-height:76px;resize:vertical}
     <button id="menuToggle" type="button">☰ メニューを閉じる</button>
   </div>
 
+  
+
+  <aside id="menuContents" class="panel sidebar">
+    <div class="sidebar-inner">
+
+      <section>
+        <h3>チャート一覧</h3>
+        <div id="chartList" class="chart-list"></div>
+      </section>
+
+      <section>
+        <h3>アイコン一覧</h3>
+        <button id="addPreset">＋ プリセット</button>
+        <button id="uploadIcon">画像追加</button>
+        <input type="file" id="iconFile" accept="image/*" class="hidden">
+        <div id="iconBank" class="iconbank"></div>
+        <p class="small">アイコンを選択後、盤面をクリックすると配置できます。</p>
+      </section>
+
+      <section>
+        <h3>選択中のアイコン・駒</h3>
+        <div id="selectionInfo" class="small">アイコンを選択してください。</div>
+<button id="editIconName" disabled>アイコン名を編集</button>
+<button id="editMarker" disabled>駒のコメントを編集</button>
+<button id="deleteMarker" class="danger" disabled>盤面から削除</button>
+<button id="deleteIcon" class="danger" disabled>アイコン一覧から削除</button>
+<button id="changeIconColor">アイコン背景色</button>
+      </section>
+
+    </div>
+  </aside>
+</div>
+
+  <!-- 上部メニュー -->
+<div id="workspaceMenu">
+  <div class="row">
+    <button id="menuToggle" type="button">☰ メニューを閉じる</button>
+  </div>
+
+  
+<!-- スマホ用・下部固定操作バー -->
+<nav id="mobileActionBar" aria-label="スマホ用操作メニュー">
+
+  <button id="mobileAddChart" type="button">
+    <span>＋</span>
+    <small>チャート追加</small>
+  </button>
+
+  <button id="mobileAddIcon" type="button">
+    <span>▧</span>
+    <small>アイコン追加</small>
+  </button>
+
+  <button id="mobileDeleteMarker" type="button">
+    <span>🗑</span>
+    <small>駒削除</small>
+  </button>
+
+  <button id="mobileEditMarker" type="button">
+    <span>✎</span>
+    <small>コメント</small>
+  </button>
+
+  <button id="mobileMenuToggle" type="button">
+    <span>☰</span>
+    <small>メニュー</small>
+  </button>
+
+</nav>
+
+
   <aside id="menuContents" class="panel sidebar">
     <div class="sidebar-inner">
 
