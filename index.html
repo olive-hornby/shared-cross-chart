@@ -2425,6 +2425,7 @@ $("charts").addEventListener("click",e=>{
   }
 });
 $("sendChat").addEventListener("click",sendChat);
+// PC用メニューの開閉
 $("menuToggle").addEventListener("click",()=>{
   const menu=$("menuContents");
   const isHidden=menu.classList.toggle("hidden");
@@ -2434,6 +2435,21 @@ $("menuToggle").addEventListener("click",()=>{
       ?"☰ メニューを開く"
       :"☰ メニューを閉じる";
 });
+
+// スマホ用メニューの開閉
+const mobileMenuToggle = $("mobileMenuToggle");
+const menuContents = $("menuContents");
+
+if (mobileMenuToggle && menuContents) {
+  mobileMenuToggle.addEventListener("click",()=>{
+    const isOpen = menuContents.classList.toggle("mobile-open");
+
+    const label = mobileMenuToggle.querySelector("small");
+    if (label) {
+      label.textContent = isOpen ? "閉じる" : "メニュー";
+    }
+  });
+}
 
   // ページ切り替え
 $("showChartPage").addEventListener("click",()=>{
