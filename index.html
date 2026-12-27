@@ -2317,7 +2317,138 @@ $("addChart").onclick=()=>mutate(()=>{
 $("layoutToggle").onclick=()=>{layout=layout==="multi"?"single":"multi";render()};
 $("addPreset").onclick=()=>{const name=prompt("アイコンの名前（例：探索者A）","新しいアイコン");if(name)addIcon({id:uid(),name,initial:name.slice(0,1),color:colors[state.icons.length%colors.length]})};
 $("uploadIcon").onclick=()=>$("iconFile").click();
-$("iconFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>450000){alert("画像は450KB以下にしてください。");return}const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});addIcon({id:uid(),name:file.name.replace(/\.[^.]+$/,""),image:data,color:colors[state.icons.length%colors.length]});e.target.value=""};
+// アイコン画像を選択したときの処理
+$("iconFile").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (file.size > 450000) {
+    alert("画像は450KB以下にしてください。");
+    e.target.value = "";
+    return;
+  }
+
+  const data = await new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+
+  // 初期値
+  const defaultName = file.name.replace(/\.[^.]+$/, "");
+  let selectedColor = colors[state.icons.length % colors.length];
+
+  // 6色のプリセットを作成
+  const colorButtons = colors.map(color => `
+    <button
+      type="button"
+      data-icon-color="${color}"
+      style="
+        width:36px;
+        height:36px;
+        border-radius:50%;
+        background:${color};
+        border:3px solid ${color === selectedColor ? "#333" : "#ccc"};
+        cursor:pointer;
+        margin:4px;
+      "
+      aria-label="${color}"
+    ></button>
+  `).join("");
+
+  // 登録画面
+  modal(
+    "アイコンを登録",
+    `
+      <div style="text-align:center;margin-bottom:16px;">
+        <img
+          src="${data}"
+          style="
+            width:110px;
+            height:110px;
+            object-fit:contain;
+            border:1px solid #ccc;
+            border-radius:8px;
+          "
+        >
+      </div>
+
+      <label for="newIconName">アイコン名</label>
+      <input
+        id="newIconName"
+        type="text"
+        style="width:100%;box-sizing:border-box;margin:8px 0 16px;"
+      >
+
+      <div style="margin-bottom:8px;">
+        <strong>アイコンの色</strong>
+      </div>
+
+      <div id="newIconColors" style="display:flex;flex-wrap:wrap;">
+        ${colorButtons}
+      </div>
+
+      <div style="margin-top:14px;">
+        <label for="customIconColor">好きな色を指定</label>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+          <input
+            id="customIconColor"
+            type="color"
+            value="${selectedColor}"
+            style="width:55px;height:40px;cursor:pointer;"
+          >
+          <span id="customIconColorCode">${selectedColor}</span>
+        </div>
+      </div>
+    `,
+    () => {
+      const name = $("newIconName").value.trim() || defaultName;
+
+      addIcon({
+        id: uid(),
+        name: name,
+        image: data,
+        color: selectedColor
+      });
+    }
+  );
+
+  // 初期のアイコン名
+  $("newIconName").value = defaultName;
+
+  // 色見本の選択処理
+  document.querySelectorAll("[data-icon-color]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedColor = button.dataset.iconColor;
+
+      updateColorSelection();
+      $("customIconColor").value = selectedColor;
+      $("customIconColorCode").textContent = selectedColor;
+    });
+  });
+
+  // 自由に色を指定する処理
+  $("customIconColor").addEventListener("input", e => {
+    selectedColor = e.target.value;
+    updateColorSelection();
+    $("customIconColorCode").textContent = selectedColor;
+  });
+
+  // 選択中の色を見本に反映
+  function updateColorSelection() {
+    document.querySelectorAll("[data-icon-color]").forEach(button => {
+      const selected = button.dataset.iconColor === selectedColor;
+
+      button.style.border = selected
+        ? "3px solid #333"
+        : "3px solid #ccc";
+    });
+  }
+
+  // ファイル選択欄をリセット
+  e.target.value = "";
+};
 $("editIconName").onclick=editSelectedIcon;
 $("editMarker").onclick=editSelected;
 $("deleteMarker").onclick=()=>{
