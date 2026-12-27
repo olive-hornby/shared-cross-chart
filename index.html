@@ -2460,6 +2460,15 @@ if (mobileAddChart) {
   });
 }
 
+  // スマホ用：アイコン追加
+const mobileAddIcon = $("mobileAddIcon");
+
+if (mobileAddIcon) {
+  mobileAddIcon.addEventListener("click",()=>{
+    $("uploadIcon").click();
+  });
+}
+
   // ページ切り替え
 $("showChartPage").addEventListener("click",()=>{
   $("chartPage").classList.remove("hidden");
