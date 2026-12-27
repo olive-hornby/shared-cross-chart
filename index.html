@@ -2451,6 +2451,15 @@ if (mobileMenuToggle && menuContents) {
   });
 }
 
+  // スマホ用：チャート追加
+const mobileAddChart = $("mobileAddChart");
+
+if (mobileAddChart) {
+  mobileAddChart.addEventListener("click",()=>{
+    $("addChart").click();
+  });
+}
+
   // ページ切り替え
 $("showChartPage").addEventListener("click",()=>{
   $("chartPage").classList.remove("hidden");
