@@ -2320,7 +2320,25 @@ $("uploadIcon").onclick=()=>$("iconFile").click();
 $("iconFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>450000){alert("画像は450KB以下にしてください。");return}const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});addIcon({id:uid(),name:file.name.replace(/\.[^.]+$/,""),image:data,color:colors[state.icons.length%colors.length]});e.target.value=""};
 $("editIconName").onclick=editSelectedIcon;
 $("editMarker").onclick=editSelected;
-$("deleteMarker").onclick=()=>{const f=findMarker(selectedMarker);if(!f)return;mutate(()=>{f.chart.markers=f.chart.markers.filter(m=>m.id!==selectedMarker);selectedMarker=null})};
+$("deleteMarker").onclick=()=>{
+  const f=findMarker(selectedMarker);
+  if(!f)return;
+
+  const chartName=f.chart.name||"名前なしチャート";
+  const icon=state.icons.find(i=>i.id===f.marker.iconId);
+  const iconName=icon?.name||"名前なしアイコン";
+
+  if(!confirm(
+    `「${chartName}」の「${iconName}」を削除していいですか？`
+  ))return;
+
+  mutate(()=>{
+    f.chart.markers=f.chart.markers.filter(
+      m=>m.id!==selectedMarker
+    );
+    selectedMarker=null;
+  });
+};
 $("deleteIcon").onclick=()=>{
   const icon=state.icons.find(i=>i.id===selectedIcon);
   if(!icon)return;
