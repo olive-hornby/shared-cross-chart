@@ -2469,6 +2469,15 @@ if (mobileAddIcon) {
   });
 }
 
+  // スマホ用：選択中の駒を削除
+const mobileDeleteMarker = $("mobileDeleteMarker");
+
+if (mobileDeleteMarker) {
+  mobileDeleteMarker.addEventListener("click",()=>{
+    $("deleteMarker").click();
+  });
+}
+
   // ページ切り替え
 $("showChartPage").addEventListener("click",()=>{
   $("chartPage").classList.remove("hidden");
