@@ -2496,6 +2496,15 @@ if (mobileDeleteMarker) {
   });
 }
 
+ // スマホ用：コメント編集
+const mobileEditMarker = $("mobileEditMarker");
+
+if (mobileEditMarker) {
+  mobileEditMarker.addEventListener("click",()=>{
+    $("editMarker").click();
+  });
+} 
+
   // ページ切り替え
 $("showChartPage").addEventListener("click",()=>{
   $("chartPage").classList.remove("hidden");
